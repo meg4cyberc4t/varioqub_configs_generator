@@ -1,0 +1,54 @@
+name: checkout
+
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+
+jobs:
+  checkout:
+    name: "Checkout"
+    runs-on: ubuntu-latest
+    container:
+      image: plugfox/flutter:stable
+    defaults:
+      run:
+        working-directory: ./
+    timeout-minutes: 10
+    steps:
+      - name: 🚂 Get latest code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2
+
+      - name: 🚃 Cache pub modules
+        uses: actions/cache@v4
+        env:
+          cache-name: cache-pub-package
+        with:
+          path: |
+            $PWD/.pub_cache/
+          key: ${{ runner.os }}-pub-${{ env.cache-name }}-${{ hashFiles('**/pubspec.yaml') }}
+
+      - name: 🗄️ Export pub cache directory
+        run: export PUB_CACHE=$PWD/.pub_cache/
+
+      - name: 👷 Install Dependencies
+        timeout-minutes: 1
+        run: |
+          flutter pub get -C .
+
+      - name: 🔎 Check format
+        timeout-minutes: 1
+        run: dart format --set-exit-if-changed -l 80 -o none lib/
+
+      - name: 📈 Check analyzer
+        timeout-minutes: 1
+        run: dart analyze --fatal-infos --fatal-warnings lib/
+
+      - name: 📈 Check tests
+        timeout-minutes: 1
+        run: |
+          dart run ./tools/tests.dart
+          git diff
+          (( $(git status --porcelain|wc -l) == 0 )) || { echo >&2 "Some changes in generated files detected"; exit 1; }

@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<defaults client_id="empty-fields" config_id="1" config_version="1">
+	<entry>
+		<key>key</key>
+		<value>value</value>
+	</entry>
+	<entry>
+		<key></key>
+		<value></value>
+	</entry>
+</defaults>

@@ -1,0 +1,35 @@
+<?xml version="1.0" ?>
+<defaults client_id="different-types" config_id="1" config_version="1">
+	<entry>
+		<key>string</key>
+		<value>string here</value>
+	</entry>
+	<entry>
+		<key>long string</key>
+		<value>long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long</value>
+	</entry>
+	<entry>
+		<key>int</key>
+		<value>192</value>
+	</entry>
+    <entry>
+		<key>negative-int</key>
+		<value>-19238913</value>
+	</entry>
+	<entry>
+		<key>double</key>
+		<value>3.14159</value>
+	</entry>
+    <entry>
+		<key>negative-double</key>
+		<value>-3.14159</value>
+	</entry>
+    <entry>
+		<key>bool-true</key>
+		<value>true</value>
+	</entry>
+    <entry>
+		<key>bool-false</key>
+		<value>false</value>
+	</entry>
+</defaults>
