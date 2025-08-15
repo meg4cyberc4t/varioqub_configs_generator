@@ -8,4 +8,4 @@
 		<key>key</key>
 		<value>another-value</value>
 	</entry>
-</defaults>dart run ./tools/tests.dart
+</defaults>

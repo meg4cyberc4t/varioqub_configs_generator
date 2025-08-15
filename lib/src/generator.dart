@@ -79,13 +79,13 @@ class VarioqubConfigsGenerator {
     required final String outputPath,
   }) {
     final config = _readConfig(configPath);
-    final generated = CodeBuilder(config).build();
+    final generatedSpec = CodeBuilder(config).build();
     final generatedFile =
         DartFormatter(
           languageVersion: DartFormatter.latestLanguageVersion,
           trailingCommas: TrailingCommas.preserve,
         ).format(
-          generated
+          generatedSpec
               .accept(
                 DartEmitter(
                   allocator: Allocator.simplePrefixing(),
