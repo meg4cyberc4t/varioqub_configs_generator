@@ -50,5 +50,5 @@ jobs:
         timeout-minutes: 1
         run: |
           git config --global --add safe.directory $PWD
-          ./tools/regen_tests.sh
-          ./tools/difference_check.sh
+          ./tool/regen_tests.sh
+          ./tool/difference_check.sh

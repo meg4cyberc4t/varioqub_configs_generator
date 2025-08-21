@@ -13,6 +13,9 @@ base class ParseException implements Exception {
   String toString() => '$message\n\n$usage';
 }
 
+/// Class for parsing xml configuration file and collecting information
+/// in [Config]. Accepts an [XmlDocument] for reading and searches for keys
+/// in the [parse] method.
 class ConfigParser {
   final XmlDocument document;
 

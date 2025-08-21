@@ -8,13 +8,16 @@ import 'package:varioqub_configs_generator/src/config/config.dart';
 import 'package:varioqub_configs_generator/src/config/parser.dart';
 import 'package:xml/xml.dart';
 
+/// The main file for executing the generator.
+/// Parses user arguments, outputs information about the package,
+/// configures the code using [ConfigParser] and [CodeBuilder].
 class VarioqubConfigsGenerator {
   late final ArgParser _parser;
 
   /// The current version of varioqub_configs_generator.
   ///
   /// This must match the version in pubspec.yaml.
-  static const String version = '0.0.1';
+  static const String version = '0.1.0';
 
   static const String description =
       'Command-line tool to generate Varioqub '

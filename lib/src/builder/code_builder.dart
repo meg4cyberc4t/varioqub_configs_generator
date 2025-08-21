@@ -3,11 +3,11 @@ import 'package:code_builder/code_builder.dart';
 import 'package:varioqub_configs_generator/src/config/config.dart';
 import 'package:varioqub_configs_generator/src/generator.dart';
 
+/// Generates code using [package:code_builder] and data from [Config].
 class CodeBuilder {
   final Config config;
 
   const CodeBuilder(this.config);
-
   Spec build() => Library(
     (final $library) => $library
       ..generatedByComment =

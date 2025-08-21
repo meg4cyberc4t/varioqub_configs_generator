@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<defaults client_id="example" config_id="12" config_version="17">
+	<entry>
+		<key>string-key</key>
+		<value>value</value>
+	</entry>
+	<entry>
+		<key>number-key</key>
+		<value>123</value>
+	</entry>
+</defaults>
