@@ -17,7 +17,7 @@ class VarioqubConfigsGenerator {
   /// The current version of varioqub_configs_generator.
   ///
   /// This must match the version in pubspec.yaml.
-  static const String version = '0.1.0';
+  static const String version = '0.1.1';
 
   static const String description =
       'Command-line tool to generate Varioqub '
